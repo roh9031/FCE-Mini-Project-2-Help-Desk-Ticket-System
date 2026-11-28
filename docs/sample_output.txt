@@ -1,0 +1,146 @@
+Help Desk Ticket System. Type 'help' for the commands.
+
+> load data/day1.csv
+Loaded 30 tickets from data/day1.csv. Undo history cleared; next id is 31.
+
+> print
+Pos  ID    Name                Category     Min   Wait
+1    #1    Alice Okafor        Wi-Fi         18      0
+2    #2    Kofi Nguyen         Wi-Fi         11     18
+3    #3    Zoe Kim             Password       3     29
+4    #4    Mateo Lee           Printer       21     32
+5    #5    Tara Nguyen         Password       8     53
+6    #6    Omar Khan           Password       6     61
+7    #7    Chen Khan           Printer       30     67
+8    #8    Tara Murphy         Printer       28     97
+9    #9    George Rossi        Password       3    125
+10   #10   Victor Garcia       Printer       12    128
+11   #11   Hana Novak          Password       6    140
+12   #12   Ivan Silva          Email         10    146
+13   #13   Fatima Kim          Printer       16    156
+14   #14   Victor Nguyen       Email          6    172
+15   #15   Tara Wang           Wi-Fi         12    178
+16   #16   Fatima Silva        Software      18    190
+17   #17   Uma Rossi           Account        8    208
+18   #18   Victor Kim          Password       4    216
+19   #19   Bob Okafor          Printer       22    220
+20   #20   Ivan Lee            Wi-Fi         15    242
+21   #21   George Wang         Software      22    257
+22   #22   Uma Silva           Wi-Fi         13    279
+23   #23   Ethan Garcia        Email          9    292
+24   #24   Yusuf Lopez         Software      22    301
+25   #25   Lena Garcia         Wi-Fi         20    323
+26   #26   Chen Okafor         Password       3    343
+27   #27   Ethan Wang          Wi-Fi         18    346
+28   #28   Tara Lee            Software      22    364
+29   #29   Tara Silva          Account        9    386
+30   #30   Rosa Novak          Password       8    395
+30 tickets waiting, 403 minutes of work in total.
+
+> search id 7
+#7  Chen Khan  [Printer]  30 min  ->  position 7, estimated wait 67 min
+
+> search name nguyen
+#2  Kofi Nguyen  [Wi-Fi]  11 min  ->  position 2, estimated wait 18 min
+#5  Tara Nguyen  [Password]  8 min  ->  position 5, estimated wait 53 min
+#14  Victor Nguyen  [Email]  6 min  ->  position 14, estimated wait 172 min
+
+> add Ana Ruiz, Wi-Fi, 15
+Added #31  Ana Ruiz  [Wi-Fi]  15 min  ->  position 31, estimated wait 403 min
+
+> serve
+Served #1  Alice Okafor  [Wi-Fi]  18 min. 30 still waiting.
+
+> cancel 15
+Cancelled #15  Tara Wang  [Wi-Fi]  12 min (was at position 14).
+
+> print
+Pos  ID    Name                Category     Min   Wait
+1    #2    Kofi Nguyen         Wi-Fi         11      0
+2    #3    Zoe Kim             Password       3     11
+3    #4    Mateo Lee           Printer       21     14
+4    #5    Tara Nguyen         Password       8     35
+5    #6    Omar Khan           Password       6     43
+6    #7    Chen Khan           Printer       30     49
+7    #8    Tara Murphy         Printer       28     79
+8    #9    George Rossi        Password       3    107
+9    #10   Victor Garcia       Printer       12    110
+10   #11   Hana Novak          Password       6    122
+11   #12   Ivan Silva          Email         10    128
+12   #13   Fatima Kim          Printer       16    138
+13   #14   Victor Nguyen       Email          6    154
+14   #16   Fatima Silva        Software      18    160
+15   #17   Uma Rossi           Account        8    178
+16   #18   Victor Kim          Password       4    186
+17   #19   Bob Okafor          Printer       22    190
+18   #20   Ivan Lee            Wi-Fi         15    212
+19   #21   George Wang         Software      22    227
+20   #22   Uma Silva           Wi-Fi         13    249
+21   #23   Ethan Garcia        Email          9    262
+22   #24   Yusuf Lopez         Software      22    271
+23   #25   Lena Garcia         Wi-Fi         20    293
+24   #26   Chen Okafor         Password       3    313
+25   #27   Ethan Wang          Wi-Fi         18    316
+26   #28   Tara Lee            Software      22    334
+27   #29   Tara Silva          Account        9    356
+28   #30   Rosa Novak          Password       8    365
+29   #31   Ana Ruiz            Wi-Fi         15    373
+29 tickets waiting, 388 minutes of work in total.
+
+> undo
+Undid cancel: ticket #15 (Tara Wang) is back at position 14.
+
+> undo
+Undid serve: ticket #1 (Alice Okafor) is back at the front.
+
+> undo
+Undid add of ticket #31 (Ana Ruiz).
+
+> print
+Pos  ID    Name                Category     Min   Wait
+1    #1    Alice Okafor        Wi-Fi         18      0
+2    #2    Kofi Nguyen         Wi-Fi         11     18
+3    #3    Zoe Kim             Password       3     29
+4    #4    Mateo Lee           Printer       21     32
+5    #5    Tara Nguyen         Password       8     53
+6    #6    Omar Khan           Password       6     61
+7    #7    Chen Khan           Printer       30     67
+8    #8    Tara Murphy         Printer       28     97
+9    #9    George Rossi        Password       3    125
+10   #10   Victor Garcia       Printer       12    128
+11   #11   Hana Novak          Password       6    140
+12   #12   Ivan Silva          Email         10    146
+13   #13   Fatima Kim          Printer       16    156
+14   #14   Victor Nguyen       Email          6    172
+15   #15   Tara Wang           Wi-Fi         12    178
+16   #16   Fatima Silva        Software      18    190
+17   #17   Uma Rossi           Account        8    208
+18   #18   Victor Kim          Password       4    216
+19   #19   Bob Okafor          Printer       22    220
+20   #20   Ivan Lee            Wi-Fi         15    242
+21   #21   George Wang         Software      22    257
+22   #22   Uma Silva           Wi-Fi         13    279
+23   #23   Ethan Garcia        Email          9    292
+24   #24   Yusuf Lopez         Software      22    301
+25   #25   Lena Garcia         Wi-Fi         20    323
+26   #26   Chen Okafor         Password       3    343
+27   #27   Ethan Wang          Wi-Fi         18    346
+28   #28   Tara Lee            Software      22    364
+29   #29   Tara Silva          Account        9    386
+30   #30   Rosa Novak          Password       8    395
+30 tickets waiting, 403 minutes of work in total.
+
+> cancel 99
+No waiting ticket has id 99.
+
+> save closing.csv
+Saved 30 waiting tickets to closing.csv.
+
+> simulate data/day1.csv
+Simulated 30 tickets from data/day1.csv (first come, first served):
+Agents    Served  Average wait  Longest wait
+1             30     43.97 min        88 min
+2             30      5.73 min        27 min
+
+> quit
+Bye.

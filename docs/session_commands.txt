@@ -1,0 +1,16 @@
+load data/day1.csv
+print
+search id 7
+search name nguyen
+add Ana Ruiz, Wi-Fi, 15
+serve
+cancel 15
+print
+undo
+undo
+undo
+print
+cancel 99
+save closing.csv
+simulate data/day1.csv
+quit
