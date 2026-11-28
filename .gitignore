@@ -19,6 +19,9 @@ bin/
 /test_fileio
 /test_reports
 
+# File written by the sample session (save closing.csv)
+closing.csv
+
 # Python
 __pycache__/
 *.pyc

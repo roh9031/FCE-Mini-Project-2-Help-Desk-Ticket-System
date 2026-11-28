@@ -200,6 +200,14 @@ int main() {
                 continue;
             }
             if (agents.empty()) agents = {1, 2};
+            bool badAgents = false;
+            for (int n : agents) {
+                if (n < 1) badAgents = true;
+            }
+            if (badAgents) {
+                std::cout << "The number of agents must be 1 or more.\n";
+                continue;
+            }
 
             TicketQueue day(1000);
             LoadReport rep;
